@@ -1,33 +1,29 @@
 # TikTok Not Interested Button
 
-> **⚠️ Alpha software.** This is an early-stage proof of concept. It is
-> experimental, may break, and **currently only works on the For You feed**.
-
-A userscript that adds a direct **Not Interested** button to the action bar of
-each video on the TikTok web app. Instead of tapping the share menu and digging
-through an overflow menu, you can dismiss a video from your For You feed with a
-single click.
+A userscript that adds a direct **Not interested** button to the action bar of
+each video on the TikTok web app. Instead of opening the video's `•••` menu and
+finding the **Not interested** item yourself, you can dismiss a video from your
+feed with a single click on the 🤮 button.
 
 ## Features
 
-- Injects a **Not interested** button next to each video's share icon.
-- Sends the request through TikTok's own `/api/dislike/item/` endpoint, so the
-  platform registers the dismissal natively and the video is removed from your
-  feed.
-- Show a toast confirming the action (or an error if it fails).
-- Marks already-dismissed videos with a checkmark and darker styling.
+- Injects a **Not interested** button under each video's share icon.
+- Triggers TikTok's own native **Not interested** flow, so TikTok sends its
+  normal signed request and removes the video from the feed itself.
+- The dismissed video disappears from the stream and the next video becomes
+  active.
+- Shows an error toast if TikTok's native menu option cannot be found.
 
 ## How it works
 
-1. The script watches for feed data on the page. It seeds its list of videos
-   from TikTok's server-rendered state (SSR) and then intercepts the feed API
-   responses (`/recommend/item_list`, `/reflow/recommend/item_list`,
-   `/preload/item_list`) to keep its internal index in sync as you scroll.
-2. For each video article on the page, it reads the React fiber tree to match a
-   given `article` element to its position in the feed, looking up the
-   corresponding `item_id` and `author_id`.
-3. When you click **Not interested**, it POSTs the item to
-   `/api/dislike/item/` using the page's CSRF token and your session cookies.
+1. A `MutationObserver` plus a periodic check keeps a **Not interested** button
+   injected into every rendered video article's action bar.
+2. When clicked, the script opens the video's native `•••` menu
+   (`[data-e2e="more-menu-icon"]`), waits for TikTok's popover, and clicks its
+   native **Not interested** menu item
+   (`[data-e2e="more-menu-popover_not-interested"]`).
+3. TikTok handles the backend dismissal request and updates its own feed state,
+   removing the video and advancing to the next one.
 
 ## Installation
 
@@ -51,19 +47,18 @@ Requires a userscript manager such as [Tampermonkey](https://www.tampermonkey.ne
 - **Browsers:** Chromium-based (Chrome, Edge, Brave) and Firefox with a
   userscript manager. Tested with Tampermonkey.
 - **Site:** `https://www.tiktok.com/*` only.
-- **Feed:** Currently the **For You** feed only, because the script relies on
-  TikTok's recommendation feed endpoint to identify videos. Other feeds
-  (Following, Search, etc.) are **not supported yet**.
+- **Feed:** Works on feeds where TikTok's native menu offers **Not interested**
+  (currently the **For You** feed).
 
 ## Known limitations / caveats
 
-- Alpha quality and experimental — expect breakage when TikTok changes its UI
-  or the `/api/dislike/item/` endpoint.
-- The feed-index matching relies on the internal React fiber structure, which
-  is fragile and may break if TikTok updates its components.
-- The script's internal feed index is bounded (it only inspects the feed API
-  responses it sees), so videos that never appear in a captured feed response
-  may not get a button.
+- Relies on TikTok's native menu DOM hooks (`more-menu-icon` and
+  `more-menu-popover_not-interested`). If TikTok changes its UI, the script may
+  need updating.
+- If the native menu or its **Not interested** item does not appear within a
+  few seconds, the script shows an error toast and leaves the video alone.
+- On pages/feeds where TikTok does not offer a native **Not interested** option
+  (e.g. some video detail pages), clicking the button will show an error toast.
 
 ## License
 
