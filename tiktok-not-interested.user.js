@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Not Interested Button
-// @version      16.0
-// @description  Adds a direct "Not Interested" button to the action bar of videos that triggers TikTok's own native Not interested flow and removes the video from the feed.
+// @version      16.1
+// @description  Adds a one-click "Not interested" button to TikTok videos that triggers TikTok's native dismiss flow.
 // @namespace    https://github.com/DrScarab/tiktok-not-interested
 // @author       DrScarab
 // @license      MIT
