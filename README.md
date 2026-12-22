@@ -62,4 +62,4 @@ Requires a userscript manager such as [Tampermonkey](https://www.tampermonkey.ne
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Released under the [MITNC-1.0 License](./LICENSE).

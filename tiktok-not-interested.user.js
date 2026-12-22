@@ -4,7 +4,7 @@
 // @description  Adds a one-click "Not interested" button to TikTok videos that triggers TikTok's native dismiss flow.
 // @namespace    https://github.com/DrScarab/tiktok-not-interested
 // @author       DrScarab
-// @license      MIT
+// @license      LicenseRef-MITNC-1.0
 // @homepageURL  https://github.com/DrScarab/tiktok-not-interested
 // @supportURL   https://github.com/DrScarab/tiktok-not-interested/issues
 // @updateURL    https://raw.githubusercontent.com/DrScarab/tiktok-not-interested/main/tiktok-not-interested.user.js
